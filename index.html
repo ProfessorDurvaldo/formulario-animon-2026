@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proz Educação — Cadastro de Interessados</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --proz-dark: #7a5ca8;
+    --proz-blue: #5a3d88;
+    --proz-accent: #ff7a00;
+    --proz-white: #ffffff;
+    --proz-light: #f8f6fb;
+    --proz-gray: #6b7280;
+    --proz-success: #10b981;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--proz-light);
+    min-height: 100vh;
+    color: var(--proz-dark);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--proz-dark);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark {
+    background: var(--proz-accent);
+    color: white;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+  }
+
+  .logo-sub {
+    color: rgba(255,255,255,.6);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .stat-badge {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-badge .count {
+    background: var(--proz-accent);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--proz-success);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .welcome-card {
+    background: linear-gradient(135deg, var(--proz-dark) 0%, #5a3d88 100%);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    color: white;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-card::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+  }
+
+  .welcome-card h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .welcome-card p {
+    font-size: 14px;
+    opacity: .85;
+    font-weight: 300;
+  }
+
+  /* ── FORM ── */
+  .form-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,.06);
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--proz-dark);
+    margin-bottom: 6px;
+    letter-spacing: .3px;
+  }
+
+  .field label .req {
+    color: var(--proz-accent);
+    margin-left: 2px;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color .2s, box-shadow .2s;
+    background: var(--proz-light);
+    color: var(--proz-dark);
+  }
+
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--proz-accent);
+    box-shadow: 0 0 0 4px rgba(255,122,0,.12);
+    background: white;
+  }
+
+  .field input.error,
+  .field select.error {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+
+  .field .error-msg {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+    font-weight: 500;
+  }
+
+  .field input.error ~ .error-msg,
+  .field select.error ~ .error-msg {
+    display: block;
+  }
+
+  /* ── CURSO CARDS ── */
+  .curso-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .curso-option {
+    position: relative;
+  }
+
+  .curso-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+
+  .curso-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .2s;
+    background: var(--proz-light);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 0;
+  }
+
+  .curso-option label .ico {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .curso-option input:checked + label {
+    border-color: var(--proz-accent);
+    background: #fff5eb;
+    box-shadow: 0 0 0 3px rgba(255,122,0,.12);
+  }
+
+  /* ── BUTTON ── */
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--proz-accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    letter-spacing: .5px;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .btn-submit:hover { background: #e06a00; }
+  .btn-submit:active { transform: scale(.98); }
+  .btn-submit:disabled { opacity: .6; cursor: wait; }
+
+  .btn-submit .spinner {
+    display: none;
+    width: 20px; height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    margin-top: -10px;
+  }
+
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading { padding-right: 50px; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: var(--proz-dark);
+    color: white;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    z-index: 1000;
+    transition: transform .4s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 90vw;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #dc2626; }
+
+  .toast .check {
+    background: var(--proz-success);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .toast.error .check { background: rgba(255,255,255,.2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .header { flex-direction: column; gap: 10px; }
+    .curso-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-mark">PROZ</div>
+    <div>
+      <div style="color:white;font-weight:600;font-size:14px;">Cadastro de Interessados</div>
+      <div class="logo-sub">Dados salvos direto no servidor</div>
+    </div>
+  </div>
+  <div class="stat-badge">
+    <div class="status-dot"></div>
+    Cadastros: <span class="count" id="totalCount">—</span>
+  </div>
+</header>
+
+<main class="main">
+  <div class="welcome-card">
+    <h1>Comece sua jornada! 🚀</h1>
+    <p>Preencha seus dados e conheça nossos cursos técnicos.</p>
+  </div>
+
+  <form class="form-card" id="formCadastro" novalidate autocomplete="off">
+
+    <div class="field">
+      <label>Nome Completo <span class="req">*</span></label>
+      <input type="text" id="nome" placeholder="Ex: Maria da Silva Santos" required maxlength="120">
+      <div class="error-msg">Informe o nome completo (nome e sobrenome).</div>
+    </div>
+
+    <div class="field">
+      <label>Telefone / WhatsApp <span class="req">*</span></label>
+      <input type="tel" id="telefone" placeholder="(00) 00000-0000" required maxlength="15">
+      <div class="error-msg">Informe um telefone válido com DDD.</div>
+    </div>
+
+    <div class="field">
+      <label>Idade <span class="req">*</span></label>
+      <input type="number" id="idade" placeholder="Ex: 25" required min="14" max="99">
+      <div class="error-msg">Informe uma idade válida (14 a 99).</div>
+    </div>
+
+    <div class="field">
+      <label>Cidade <span class="req">*</span></label>
+      <input type="text" id="cidade" placeholder="Ex: Montes Claros" required maxlength="80">
+      <div class="error-msg">Informe a cidade.</div>
+    </div>
+
+    <div class="field">
+      <label>Bairro <span class="req">*</span></label>
+      <input type="text" id="bairro" placeholder="Ex: Centro" required maxlength="80">
+      <div class="error-msg">Informe o bairro.</div>
+    </div>
+
+    <div class="field">
+      <label>Curso de Interesse <span class="req">*</span></label>
+      <div class="curso-grid">
+        <div class="curso-option">
+          <input type="radio" name="curso" id="curso1" value="Desenvolvimento de Sistemas" required>
+          <label for="curso1"><span class="ico">💻</span> Desenvolvimento de Sistemas</label>
+        </div>
+        <div class="curso-option">
+          <input type="radio" name="curso" id="curso2" value="Técnico de Enfermagem">
+          <label for="curso2"><span class="ico">🩺</span> Técnico de Enfermagem</label>
+        </div>
+        <div class="curso-option">
+          <input type="radio" name="curso" id="curso3" value="Radiologia">
+          <label for="curso3"><span class="ico">🔬</span> Radiologia</label>
+        </div>
+        <div class="curso-option">
+          <input type="radio" name="curso" id="curso4" value="Estética">
+          <label for="curso4"><span class="ico">✨</span> Estética</label>
+        </div>
+      </div>
+      <div class="error-msg" id="cursoError" style="display:none;">Selecione um curso.</div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="btnSubmit">
+      Cadastrar
+      <span class="spinner"></span>
+    </button>
+  </form>
+</main>
+
+<div class="toast" id="toast">
+  <div class="check">✓</div>
+  <span id="toastMsg">Salvo!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// MÁSCARA TELEFONE
+// ═══════════════════════════════════
+document.getElementById('telefone').addEventListener('input', function(e) {
+  let v = e.target.value.replace(/\D/g, '');
+  if (v.length > 11) v = v.slice(0, 11);
+  if (v.length > 6) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+  else if (v.length > 0) v = `(${v}`;
+  e.target.value = v;
+});
+
+// ═══════════════════════════════════
+// VALIDAÇÃO
+// ═══════════════════════════════════
+function validarCampo(el, condFn) {
+  const ok = condFn(el.value.trim());
+  el.classList.toggle('error', !ok);
+  return ok;
+}
+
+function validarForm() {
+  let ok = true;
+  ok = validarCampo(document.getElementById('nome'), v => v.length >= 3 && v.includes(' ')) && ok;
+  ok = validarCampo(document.getElementById('telefone'), v => v.replace(/\D/g,'').length >= 10) && ok;
+  ok = validarCampo(document.getElementById('idade'), v => { const n = parseInt(v); return n >= 14 && n <= 99; }) && ok;
+  ok = validarCampo(document.getElementById('cidade'), v => v.length >= 2) && ok;
+  ok = validarCampo(document.getElementById('bairro'), v => v.length >= 2) && ok;
+
+  const cursoSel = document.querySelector('input[name="curso"]:checked');
+  const cursoErr = document.getElementById('cursoError');
+  if (!cursoSel) { cursoErr.style.display = 'block'; ok = false; }
+  else { cursoErr.style.display = 'none'; }
+
+  return ok;
+}
+
+// Limpar erro ao digitar
+document.querySelectorAll('.form-card input').forEach(el => {
+  el.addEventListener('input', () => el.classList.remove('error'));
+});
+document.querySelectorAll('input[name="curso"]').forEach(el => {
+  el.addEventListener('change', () => document.getElementById('cursoError').style.display = 'none');
+});
+
+// ═══════════════════════════════════
+// TOAST
+// ═══════════════════════════════════
+let toastTimer;
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.toggle('error', !!isError);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════
+// SUBMIT → POST /cadastro
+// ═══════════════════════════════════
+document.getElementById('formCadastro').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validarForm()) return;
+
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  const dados = {
+    nome: document.getElementById('nome').value.trim(),
+    telefone: document.getElementById('telefone').value.trim(),
+    idade: parseInt(document.getElementById('idade').value),
+    cidade: document.getElementById('cidade').value.trim(),
+    bairro: document.getElementById('bairro').value.trim(),
+    curso: document.querySelector('input[name="curso"]:checked').value
+  };
+
+  try {
+    const resp = await fetch('/cadastro', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados)
+    });
+
+    const result = await resp.json();
+
+    if (result.sucesso) {
+      showToast(`✅ ${dados.nome.split(' ')[0]} cadastrado(a)! (#${result.total})`);
+      this.reset();
+      this.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+      document.getElementById('totalCount').textContent = result.total;
+      document.getElementById('nome').focus();
+    } else {
+      showToast('❌ ' + (result.erro || 'Erro ao salvar.'), true);
+    }
+  } catch (err) {
+    showToast('❌ Servidor fora do ar! Verifique o terminal.', true);
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+});
+
+// ═══════════════════════════════════
+// CARREGAR TOTAL AO ABRIR
+// ═══════════════════════════════════
+(async function() {
+  try {
+    const resp = await fetch('/total');
+    const data = await resp.json();
+    document.getElementById('totalCount').textContent = data.total;
+  } catch(e) {
+    document.getElementById('totalCount').textContent = '?';
+  }
+})();
+
+document.getElementById('nome').focus();
+</script>
+</body>
+</html>
